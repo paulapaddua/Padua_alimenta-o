@@ -17,6 +17,7 @@ import Habitos from './pages/Habitos';
 import MealPrep from './pages/MealPrep';
 import MeuPlano from './pages/MeuPlano';
 import Progresso from './pages/Progresso';
+import Simulador from './pages/Simulador';
 import { Compass, LifeBuoy } from 'lucide-react';
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
@@ -89,6 +90,7 @@ export default function App() {
             <Route path="habitos" element={<Habitos />} />
             <Route path="comendo-fora" element={<ComendoFora />} />
             <Route path="progresso" element={<Progresso />} />
+            <Route path="simulador" element={<Simulador />} />
             <Route path="config" element={<Configuracoes />} />
             <Route path="*" element={<NotFound />} />
           </Route>

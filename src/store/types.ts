@@ -1,4 +1,5 @@
 import type { MealSlot, Selection, ShoppingCategory, Tag } from '../data/types';
+import type { EnergyInput } from '../lib/energy';
 
 /** Dados PESSOAIS (preferências e registros). Nunca alteram o plano prescrito. */
 
@@ -102,4 +103,6 @@ export interface Settings {
   favoriteHabitsView?: boolean;
   /** Meta diária de calorias definida pela própria pessoa (0 = sem meta). */
   calorieGoal?: number;
+  /** Últimos dados usados no simulador de calorias. */
+  simulator?: Partial<EnergyInput>;
 }

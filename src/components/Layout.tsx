@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import {
   BarChart3,
   BookHeart,
+  Calculator,
   CalendarDays,
   CakeSlice,
   ChefHat,
@@ -35,6 +36,7 @@ export const NAV = [
   { to: '/habitos', label: 'Meus hábitos', icon: ListChecks },
   { to: '/comendo-fora', label: 'Comendo fora', icon: Store },
   { to: '/progresso', label: 'Progresso', icon: BarChart3 },
+  { to: '/simulador', label: 'Simulador de calorias', icon: Calculator },
   { to: '/config', label: 'Configurações', icon: Settings },
 ];
 
