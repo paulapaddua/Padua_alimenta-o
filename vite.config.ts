@@ -27,5 +27,8 @@ export default defineConfig({
       },
     }),
   ],
+  // Porta fixa: os dados ficam salvos por endereço, então o app precisa abrir sempre no mesmo.
+  server: { port: 5173, strictPort: true },
+  preview: { port: 4173, strictPort: true },
   test: { environment: 'node' },
 });

@@ -6,6 +6,10 @@ import {
   CalendarDays,
   CakeSlice,
   ChefHat,
+  Cloud,
+  CloudOff,
+  HardDrive,
+  RefreshCw,
   Home,
   LayoutGrid,
   ListChecks,
@@ -22,6 +26,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { DISCLAIMER } from '../data/plan/guidelines';
 import { getCurrentUser, logout } from '../lib/auth';
+import { type SyncStatus, useSyncStatus } from '../lib/sync';
 import { Toaster } from './toast';
 
 export const NAV = [
@@ -98,6 +103,7 @@ export function Layout() {
         <div className="mt-4 rounded-2xl bg-sage-50 p-3">
           <p className="text-xs text-muted">Perfil atual</p>
           <p className="text-sm font-semibold text-ink">{user?.name}</p>
+          <SyncBadge />
           <button
             type="button"
             onClick={logout}
@@ -113,13 +119,16 @@ export function Layout() {
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between px-5 pt-5 lg:hidden">
           <Logo />
-          <button
-            type="button"
-            onClick={logout}
-            className="flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink-soft"
-          >
-            <LogOut size={14} /> Sair
-          </button>
+          <div className="flex flex-col items-end gap-1">
+            <button
+              type="button"
+              onClick={logout}
+              className="flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink-soft"
+            >
+              <LogOut size={14} /> Sair
+            </button>
+            <SyncBadge />
+          </div>
         </div>
         <main className="mx-auto w-full max-w-6xl px-4 pt-5 pb-32 sm:px-6 lg:px-10 lg:pt-10 lg:pb-16">
           <Outlet />
@@ -204,5 +213,23 @@ export function Layout() {
       )}
       <Toaster />
     </div>
+  );
+}
+
+const SYNC_TEXT: Record<SyncStatus, { text: string; icon: typeof Cloud; className: string }> = {
+  local: { text: 'Salvo neste aparelho', icon: HardDrive, className: 'text-muted' },
+  carregando: { text: 'Carregando…', icon: RefreshCw, className: 'text-muted' },
+  salvando: { text: 'Salvando…', icon: RefreshCw, className: 'text-muted' },
+  salvo: { text: 'Salvo na nuvem', icon: Cloud, className: 'text-olive-600' },
+  offline: { text: 'Sem internet — salvo no aparelho', icon: CloudOff, className: 'text-butter-700' },
+};
+
+function SyncBadge() {
+  const s = SYNC_TEXT[useSyncStatus()];
+  const Icon = s.icon;
+  return (
+    <p className={clsx('mt-1 flex items-center gap-1 text-[11px] font-medium', s.className)} role="status">
+      <Icon size={12} /> {s.text}
+    </p>
   );
 }

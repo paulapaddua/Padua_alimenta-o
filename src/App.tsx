@@ -1,8 +1,10 @@
-import { Component, type ReactNode } from 'react';
+import { Component, type ReactNode, useEffect, useState } from 'react';
 import { HashRouter, Link, Route, Routes } from 'react-router-dom';
-import { Layout } from './components/Layout';
+import { Layout, Logo } from './components/Layout';
 import { Button, EmptyState } from './components/ui';
 import { getCurrentUser } from './lib/auth';
+import { cloudEnabled } from './lib/supabase';
+import { startSync } from './lib/sync';
 import { useReminders } from './lib/reminders';
 import Login from './pages/Login';
 import Alimentos from './pages/Alimentos';
@@ -18,7 +20,7 @@ import MealPrep from './pages/MealPrep';
 import MeuPlano from './pages/MeuPlano';
 import Progresso from './pages/Progresso';
 import Simulador from './pages/Simulador';
-import { Compass, LifeBuoy } from 'lucide-react';
+import { Compass, LifeBuoy, Loader2 } from 'lucide-react';
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
   state = { error: null as Error | null };
@@ -66,11 +68,27 @@ function Reminders() {
 }
 
 export default function App() {
+  const [ready, setReady] = useState(!cloudEnabled);
+
+  useEffect(() => {
+    if (getCurrentUser() && cloudEnabled) void startSync().then(() => setReady(true));
+  }, []);
+
   if (!getCurrentUser()) {
     return (
       <ErrorBoundary>
         <Login />
       </ErrorBoundary>
+    );
+  }
+  if (!ready) {
+    return (
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-4 p-6 text-center">
+        <Logo />
+        <p className="flex items-center gap-2 text-sm text-muted">
+          <Loader2 size={16} className="animate-spin" /> Carregando seus dados…
+        </p>
+      </div>
     );
   }
   return (

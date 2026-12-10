@@ -12,9 +12,17 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
-  const submit = (e: FormEvent) => {
+  const [loading, setLoading] = useState(false);
+
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (selected && !login(selected.login, password)) setError('Senha incorreta.');
+    if (!selected || loading) return;
+    setLoading(true);
+    const err = await login(selected.login, password);
+    if (err) {
+      setError(err);
+      setLoading(false);
+    }
   };
 
   const back = () => {
@@ -88,8 +96,8 @@ export default function Login() {
                 {error}
               </p>
             )}
-            <Button type="submit" size="lg" className="w-full" icon={<LogIn size={18} />}>
-              Entrar
+            <Button type="submit" size="lg" className="w-full" icon={<LogIn size={18} />} disabled={loading || !password}>
+              {loading ? 'Entrando…' : 'Entrar'}
             </Button>
           </form>
         )}
