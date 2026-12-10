@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { Bell, Clock, Database, Download, Droplets, Heart, Home, Search, ShieldCheck, Star, ThumbsDown, Trash2, Upload, User, Wand2 } from 'lucide-react';
+import { Bell, Clock, Database, Download, Droplets, Heart, Home, LogOut, Search, ShieldCheck, Star, ThumbsDown, Trash2, Upload, User, Wand2 } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { RecipeCard } from './MeuPlano';
 import { SlotIcon } from '../components/meal';
@@ -11,6 +11,7 @@ import { INGREDIENT_NAMES } from '../data/plan/ingredients';
 import { ALL_OPTIONS, COMPLEMENTOS } from '../data/plan/meals';
 import { SWEETS } from '../data/plan/sweets';
 import { ALL_TAGS, SLOTS, SLOT_LABEL, TAG_LABEL, isValidSelection, resolveSelection } from '../lib/menu';
+import { getCurrentUser, logout } from '../lib/auth';
 import { notify, requestNotificationPermission } from '../lib/reminders';
 import { dayStats } from '../lib/stats';
 import { exportSnapshot, useStore } from '../store/useStore';
@@ -66,8 +67,16 @@ export default function Configuracoes() {
             value={settings.name}
             maxLength={40}
             onChange={(e) => update({ name: e.target.value })}
-            onBlur={(e) => !e.target.value.trim() && update({ name: 'Paula' })}
+            onBlur={(e) => !e.target.value.trim() && update({ name: getCurrentUser()?.name ?? 'Paula' })}
           />
+          <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4">
+            <p className="text-xs text-muted">
+              Você está no perfil <strong className="text-ink">{getCurrentUser()?.name}</strong>.
+            </p>
+            <Button variant="secondary" size="sm" icon={<LogOut size={14} />} onClick={logout}>
+              Sair / trocar perfil
+            </Button>
+          </div>
         </Card>
 
         <Card>

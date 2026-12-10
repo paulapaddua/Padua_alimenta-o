@@ -2,7 +2,9 @@ import { Component, type ReactNode } from 'react';
 import { HashRouter, Link, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Button, EmptyState } from './components/ui';
+import { getCurrentUser } from './lib/auth';
 import { useReminders } from './lib/reminders';
+import Login from './pages/Login';
 import Alimentos from './pages/Alimentos';
 import Cardapio from './pages/Cardapio';
 import ComendoFora from './pages/ComendoFora';
@@ -57,10 +59,22 @@ function NotFound() {
   );
 }
 
-export default function App() {
+function Reminders() {
   useReminders();
+  return null;
+}
+
+export default function App() {
+  if (!getCurrentUser()) {
+    return (
+      <ErrorBoundary>
+        <Login />
+      </ErrorBoundary>
+    );
+  }
   return (
     <ErrorBoundary>
+      <Reminders />
       <HashRouter>
         <Routes>
           <Route element={<Layout />}>

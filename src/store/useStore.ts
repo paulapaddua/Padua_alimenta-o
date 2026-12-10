@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { WATER } from '../data/plan/guidelines';
 import type { MealSlot, Selection } from '../data/types';
+import { getCurrentUser } from '../lib/auth';
 import { addDays, rangeDays } from '../lib/dates';
 import { type DayMenu, type GenContext, SLOTS, generateDay, generateMeal, isValidSelection, signature } from '../lib/menu';
 import type {
@@ -16,13 +17,15 @@ import type {
   ShoppingState,
 } from './types';
 
-export const STORAGE_KEY = 'meu-prato';
+const CURRENT_USER = getCurrentUser();
+/** Cada usuária tem sua própria chave de armazenamento. */
+export const STORAGE_KEY = CURRENT_USER?.storageKey ?? 'meu-prato:anon';
 export const STORAGE_VERSION = 1;
 
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
 export const DEFAULT_SETTINGS: Settings = {
-  name: 'Paula',
+  name: CURRENT_USER?.name ?? 'Paula',
   mealTimes: { cafe: '07:30', almoco: '12:30', lanche: '16:00', jantar: '19:30' },
   waterGoal: WATER.minMl,
   waterReminder: { enabled: false, intervalMin: 90, start: '08:00', end: '21:00' },
@@ -284,7 +287,8 @@ export const useStore = create<AppState>()(
     {
       name: STORAGE_KEY,
       version: STORAGE_VERSION,
-      storage: createJSONStorage(() => localStorage),
+      // Sem login, nada é lido nem gravado.
+      storage: CURRENT_USER ? createJSONStorage(() => localStorage) : undefined,
       partialize: (s) => ({
         settings: s.settings,
         plans: s.plans,

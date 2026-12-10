@@ -8,6 +8,7 @@ import {
   Home,
   LayoutGrid,
   ListChecks,
+  LogOut,
   NotebookPen,
   Settings,
   ShoppingBasket,
@@ -19,6 +20,7 @@ import {
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { DISCLAIMER } from '../data/plan/guidelines';
+import { getCurrentUser, logout } from '../lib/auth';
 import { Toaster } from './toast';
 
 export const NAV = [
@@ -64,6 +66,7 @@ export function Layout() {
   }, [pathname]);
 
   const moreActive = !MOBILE_MAIN.includes(pathname);
+  const user = getCurrentUser();
 
   return (
     <div className="min-h-dvh lg:flex">
@@ -90,6 +93,17 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
+        <div className="mt-4 rounded-2xl bg-sage-50 p-3">
+          <p className="text-xs text-muted">Perfil atual</p>
+          <p className="text-sm font-semibold text-ink">{user?.name}</p>
+          <button
+            type="button"
+            onClick={logout}
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-full border border-line bg-white px-3 py-2 text-xs font-semibold text-ink-soft transition hover:border-sage-300 hover:text-ink"
+          >
+            <LogOut size={14} /> Sair / trocar perfil
+          </button>
+        </div>
         <p className="mt-4 px-2 text-[10.5px] leading-relaxed text-muted">{DISCLAIMER}</p>
       </aside>
 
@@ -97,6 +111,13 @@ export function Layout() {
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between px-5 pt-5 lg:hidden">
           <Logo />
+          <button
+            type="button"
+            onClick={logout}
+            className="flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink-soft"
+          >
+            <LogOut size={14} /> Sair
+          </button>
         </div>
         <main className="mx-auto w-full max-w-6xl px-4 pt-5 pb-32 sm:px-6 lg:px-10 lg:pt-10 lg:pb-16">
           <Outlet />
@@ -169,6 +190,13 @@ export function Layout() {
                 </NavLink>
               ))}
             </div>
+            <button
+              type="button"
+              onClick={logout}
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl border border-line bg-white p-3 text-sm font-semibold text-ink-soft"
+            >
+              <LogOut size={16} /> Sair do perfil {user?.name}
+            </button>
           </div>
         </div>
       )}
