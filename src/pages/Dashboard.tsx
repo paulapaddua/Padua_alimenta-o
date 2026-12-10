@@ -3,6 +3,7 @@ import { useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { DayMealCard } from '../components/DayMealCard';
 import { WaterCard } from '../components/water';
+import { CaloriesCard } from '../components/calories';
 import { SlotIcon } from '../components/meal';
 import { Badge, Card, CardTitle, EmptyState, ProgressBar, ProgressRing } from '../components/ui';
 import { formatLong, greeting, minutesOf, nowMinutes, todayKey } from '../lib/dates';
@@ -119,6 +120,8 @@ export default function Dashboard() {
 
           {/* B. Hidratação */}
           <WaterCard date={today} />
+
+          <CaloriesCard date={today} />
 
           {/* D. Minha organização */}
           <Card className="animate-fade-up">

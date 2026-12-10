@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import { Check, ChevronDown, Clock, MoreHorizontal, PenLine, RefreshCw, Shuffle, SkipForward, Undo2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { MealSlot } from '../data/types';
+import { selectionKcal } from '../lib/calories';
 import { timeHHMM } from '../lib/dates';
 import { SLOT_LABEL, resolveSelection } from '../lib/menu';
 import { MEAL_DONE_MESSAGES, SKIP_MESSAGE } from '../lib/messages';
@@ -41,6 +42,7 @@ export function DayMealCard({ date, slot, highlight, defaultOpen }: { date: stri
   const status = log?.status ?? 'pendente';
   const shown = status === 'concluida' && log?.selection ? log.selection : selection;
   const r = shown ? resolveSelection(shown) : null;
+  const kcal = selectionKcal(shown);
 
   const register = () => {
     if (!selection) return;
@@ -90,6 +92,11 @@ export function DayMealCard({ date, slot, highlight, defaultOpen }: { date: stri
             </span>
             <StatusBadge status={status} />
             {highlight && status === 'pendente' && <Badge tone="sky">Próxima</Badge>}
+            {kcal && !(status === 'concluida' && log?.other) && (
+              <span className="text-xs text-muted" title="Estimativa do app">
+                ~{kcal.kcal.toLocaleString('pt-BR')} kcal
+              </span>
+            )}
           </div>
           {status === 'concluida' && log?.other ? (
             <p className="mt-1 text-sm text-ink-soft">

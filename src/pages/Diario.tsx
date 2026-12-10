@@ -6,6 +6,7 @@ import { MealDetail, MealPicker, SlotIcon } from '../components/meal';
 import { toast } from '../components/toast';
 import { Badge, Button, Card, CardTitle, Chip, PageHeader, Segmented, Toggle } from '../components/ui';
 import { WaterCard } from '../components/water';
+import { CaloriesCard } from '../components/calories';
 import { SWEETS } from '../data/plan/sweets';
 import type { MealSlot } from '../data/types';
 import { addDays, dateKey, formatLong, formatShort, monthName, parseKey, rangeDays, todayKey, weekStart, weekdayShort } from '../lib/dates';
@@ -50,6 +51,7 @@ export default function Diario() {
           <div ref={waterRef}>
             <WaterCard date={date} />
           </div>
+          <CaloriesCard date={date} />
         </div>
       </div>
     </div>

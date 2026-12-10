@@ -28,6 +28,15 @@ export interface DayLog {
   sweetRecipe?: string;
   activity: { done: boolean; minutes?: number; kind?: string };
   habits: string[];
+  /** Lançamentos manuais no contador de calorias (lanches, comer fora etc.). */
+  extraFoods?: ExtraFood[];
+}
+
+export interface ExtraFood {
+  id: string;
+  name: string;
+  kcal: number;
+  ts: number;
 }
 
 export interface DayPlan {
@@ -91,4 +100,6 @@ export interface Settings {
   pantry: string[];
   favoriteRecipes: string[];
   favoriteHabitsView?: boolean;
+  /** Meta diária de calorias definida pela própria pessoa (0 = sem meta). */
+  calorieGoal?: number;
 }

@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { Bell, Clock, Database, Download, Droplets, Heart, Home, LogOut, Search, ShieldCheck, Star, ThumbsDown, Trash2, Upload, User, Wand2 } from 'lucide-react';
+import { Bell, Clock, Database, Download, Droplets, Flame, Heart, Home, LogOut, Search, ShieldCheck, Star, ThumbsDown, Trash2, Upload, User, Wand2 } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { RecipeCard } from './MeuPlano';
 import { SlotIcon } from '../components/meal';
@@ -96,6 +96,8 @@ export default function Configuracoes() {
           </div>
           <p className="mt-2 text-xs text-muted">Ajustável somente dentro da faixa prescrita (2,5 a 3 L).</p>
         </Card>
+
+        <CalorieGoalCard />
 
         <Card>
           <CardTitle icon={<Clock size={18} />} title="Horários das refeições" />
@@ -418,6 +420,51 @@ function DataCard() {
       >
         <Badge tone="butter">Dica: faça um backup antes.</Badge>
       </Modal>
+    </Card>
+  );
+}
+
+function CalorieGoalCard() {
+  const saved = useStore((s) => s.settings.calorieGoal ?? 0);
+  const update = useStore((s) => s.updateSettings);
+  const [draft, setDraft] = useState(saved ? String(saved) : '');
+  const value = Number(draft || 0);
+  const changed = value !== saved;
+
+  const save = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (draft && (value < 500 || value > 9999)) {
+      toast('Informe uma meta entre 500 e 9999 kcal.', { tone: 'info' });
+      return;
+    }
+    update({ calorieGoal: value });
+    toast(value ? `Meta de ${value.toLocaleString('pt-BR')} kcal salva! 🔥` : 'Meta de calorias removida.');
+  };
+
+  return (
+    <Card>
+      <CardTitle icon={<Flame size={18} />} title="Meta de calorias" subtitle="Opcional. Combine o valor com a sua nutricionista." />
+      <form onSubmit={save}>
+        <label className="label" htmlFor="kcal-goal">
+          Meta diária (kcal)
+        </label>
+        <div className="flex gap-2">
+          <input
+            id="kcal-goal"
+            className="input min-w-0 flex-1"
+            inputMode="numeric"
+            placeholder="Ex.: 1600"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value.replace(/\D/g, '').slice(0, 4))}
+          />
+          <Button type="submit" disabled={!changed}>
+            Salvar meta
+          </Button>
+        </div>
+      </form>
+      <p className="mt-2 text-xs text-muted">
+        {saved ? `Meta atual: ${saved.toLocaleString('pt-BR')} kcal por dia.` : 'Sem meta salva.'} Deixe em branco e salve para acompanhar só o total.
+      </p>
     </Card>
   );
 }

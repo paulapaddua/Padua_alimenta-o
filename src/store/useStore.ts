@@ -70,6 +70,8 @@ export interface AppState {
   setMealLog: (date: string, slot: MealSlot, patch: Partial<MealLog>) => void;
   addWater: (date: string, ml: number) => void;
   removeWater: (date: string, id: string) => void;
+  addExtraFood: (date: string, name: string, kcal: number) => void;
+  removeExtraFood: (date: string, id: string) => void;
   updateDay: (date: string, patch: Partial<DayLog>) => void;
   toggleHabit: (date: string, id: string) => void;
   toggleWeeklyHabit: (week: string, id: string) => void;
@@ -204,6 +206,16 @@ export const useStore = create<AppState>()(
         },
 
         removeWater: (date, id) => patchDay(date, (d) => ({ ...d, water: d.water.filter((w) => w.id !== id) })),
+
+        addExtraFood: (date, name, kcal) => {
+          if (!name.trim() || !Number.isFinite(kcal) || kcal <= 0) return;
+          patchDay(date, (d) => ({
+            ...d,
+            extraFoods: [...(d.extraFoods ?? []), { id: uid(), name: name.trim(), kcal: Math.round(kcal), ts: Date.now() }],
+          }));
+        },
+
+        removeExtraFood: (date, id) => patchDay(date, (d) => ({ ...d, extraFoods: (d.extraFoods ?? []).filter((f) => f.id !== id) })),
 
         updateDay: (date, patch) => patchDay(date, (d) => ({ ...d, ...patch })),
 
